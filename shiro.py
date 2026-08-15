@@ -111,12 +111,7 @@ async def character_command(
     gender: app_commands.Choice[str] | None = None,
     birth_month: app_commands.Choice[int] | None = None
 ):
-    
-
-
-    await interaction.response.defer(
-        ephemeral=private
-    )
+    await interaction.response.defer(ephemeral=private)
 
     creation_value = creation.value if creation else None
     gender_value = gender.value if gender else None
@@ -131,7 +126,8 @@ async def character_command(
     if not character:
 
         await interaction.followup.send(
-            "条件に一致するキャラクターが見つかりませんでした。"
+            "条件に一致するキャラクターが見つかりませんでした。",
+            ephemeral=private
         )
         return
 
