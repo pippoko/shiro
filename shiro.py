@@ -27,6 +27,27 @@ BIRTHDAY_CHANNEL_ID = int(
 )
 
 # ==========================
+# イメージカラー変換
+# ==========================
+
+COLOR_MAP = {
+    "白": "#FFFFFF",
+    "黒": "#000000",
+    "灰色": "#808080",
+    "銀":"#EBEBEB",
+
+    "赤": "#E74C3C",
+    "青": "#3498DB",
+    "緑": "#1AB13A",
+    "黄色": "#F1C40F",
+    "紫": "#9B59B6",
+    "ピンク": "#FFB6C1",
+    "オレンジ": "#E67E22",
+    "水色": "#40E8EE",
+    "黄緑":"#76FD4D",
+}
+
+# ==========================
 # Bot設定
 # ==========================
 
@@ -194,11 +215,33 @@ async def character_command(
         ""
     ).strip()
 
+    color_name = character.get(
+        "イメージカラー",
+        "#3498DB"
+    ).strip()
+
+    color_code = COLOR_MAP.get(
+        color_name,
+        ""
+    )
+
+    color = discord.Color.from_str(color_code)
+
+    icon_url = character.get(
+        "アイコン",
+        ""
+    ).strip()
+
     embed = discord.Embed(
         title=f"{emoji} {name}",
         description=intro,
-        color=discord.Color.blue()
+        color=color
     )
+
+    if icon_url:
+        embed.set_thumbnail(
+            url=icon_url
+        )
 
     embed.add_field(
         name="創作",
