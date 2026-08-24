@@ -215,17 +215,23 @@ async def character_command(
         ""
     ).strip()
 
+    # イメージカラー取得
     color_name = character.get(
         "イメージカラー",
-        "#3498DB"
-    ).strip()
-
-    color_code = COLOR_MAP.get(
-        color_name,
         ""
     )
 
-    color = discord.Color.from_str(color_code)
+    color_name = str(color_name).strip()
+
+    color_code = COLOR_MAP.get(
+        color_name,
+        "#3498DB"
+    )
+
+    try:
+        color = discord.Color.from_str(color_code)
+    except (ValueError, TypeError):
+        color = discord.Color.blue()
 
     icon_url = character.get(
         "アイコン",
