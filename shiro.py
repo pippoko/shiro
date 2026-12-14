@@ -180,7 +180,31 @@ async def character_command(
         creation=creation_value,
         gender=gender_value,
         birth_month=birth_month_value
-    )
+    ):
+        characters = await self.fetch_characters()
+        excluded_phrases = [
+            "レガード・オデッセイ",
+            "幼馴染",
+            "親友",
+            "ジュウジン",
+            "家族関係者",
+            "アトラリス",
+            "相平学園教員",
+            "エモーション",
+            "バーベナの花束を",
+            "Fake painT",
+            "ほうかご美術部！",
+            "パラソルガール",
+            "探索者",
+            "ミネアカ"
+        ]
+        characters = [
+            char for char in characters
+            if not any(
+                phrase in str(char.get("名前") or "")
+                for phrase in excluded_pharases
+            )
+        ]
 
     if not character:
 
