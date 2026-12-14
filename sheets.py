@@ -45,6 +45,30 @@ class SheetsManager:
     ) -> dict | None:
 
         characters = await self.fetch_characters()
+        
+        # 創作名などは除外する
+        excluded_phrases = [
+            "レガード・オデッセイ",
+            "幼馴染",
+            "親友",
+            "ジュウジン",
+            "家族関係者",
+            "アトラリス",
+            "相平学園教員",
+            "エモーション",
+            "バーベナの花束を",
+            "Fake painT",
+            "ほうかご美術部！",
+            "パラソルガール",
+            "探索者",
+            "ミネアカ"
+        ]
+
+        characters = [
+            char for char in characters
+            if str(char.get("名前", "")).strip()
+            for phrase in excluded_phrases
+        ]
 
         filtered = characters
 
